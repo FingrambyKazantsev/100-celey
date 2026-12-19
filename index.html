@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Подсказки для 100 целей</title>
-<meta name="claude:search" content="Сайт-подсказка к книге и рабочей тетради «Цели». Более тысячи коротких целей в тринадцати категориях: работа, деньги, семья, любовь, дом, здоровье, путешествия, учёба, творчество, приключения, друзья, душа и маленькие радости. Человек отмечает цели, дописывает свои и скачивает таблицу в Word или печатает её, чтобы расписать каждую цель подробнее. Похоже на чек-лист жизни под звёздным небом.">
-<meta name="description" content="Более тысячи подсказок, чтобы вспомнить свои цели. Отметьте свои, допишите новые и скачайте таблицу. Сайт ничего не сохраняет.">
+<meta name="claude:search" content="Сайт-подсказка к книге и рабочей тетради «Цели». Более тысячи коротких целей в тринадцати категориях: работа, деньги, семья, любовь, дом, здоровье, путешествия, учёба, творчество, приключения, друзья, душа и маленькие радости. Человек отмечает цели, дописывает свои и скачивает таблицу в Word или печатает её, чтобы расписать каждую цель подробнее. Список можно запомнить в браузере и вернуться к нему в другой день. Похоже на чек-лист жизни под звёздным небом.">
+<meta name="description" content="Более тысячи подсказок, чтобы вспомнить свои цели. Отметьте свои, допишите новые и скачайте таблицу. Список можно сохранить в своём браузере или файлом и вернуться к нему позже. Мы ничего не собираем.">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#0f0e24);--ink:light-dark(#17162b,#ecebf7);--mute:light-dark(#5c5a75,#a9a7c4);
@@ -68,7 +68,7 @@ main.wrap{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:32px;paddin
 .btn.g{background:var(--chip);color:var(--ink)}
 .empty{color:var(--mute)}
 
-aside{position:sticky;top:84px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow:hidden}
+aside{position:sticky;top:84px;max-height:calc(100vh - 100px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;background:var(--bg);overflow-y:auto;overscroll-behavior:contain}
 aside header{padding:18px 18px 12px;border-bottom:1px solid var(--line)}
 aside h2{margin:0;font-size:24px;line-height:1.1}
 .scale{position:relative;margin:14px 6px 26px}
@@ -91,6 +91,12 @@ aside h2{margin:0;font-size:24px;line-height:1.1}
 #toast b{display:block;font-size:22px;line-height:1.15;margin-bottom:6px}
 #toast q{display:block;color:#ffd2c4;font-style:italic;font-size:17px}
 #toast small{display:block;margin-top:6px;color:#c9c4ff;font-size:13px}
+.card{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:18;width:min(520px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:0 14px 44px #0005}
+.card b{display:block;font-size:20px;line-height:1.2;margin-bottom:6px}
+.card p{margin:0 0 14px;color:var(--mute);font-size:15px}
+.saved{margin:6px 0 0!important;font-size:14px!important;color:var(--mute)}
+.saved.ok{color:light-dark(#1f7a3a,#7ee081)!important}
+.saved button{border:0;background:none;color:var(--vio);text-decoration:underline;padding:4px 0;font-size:14px}
 #fx{position:fixed;inset:0;pointer-events:none;z-index:19;width:100%;height:100%}
 .wheel{background:linear-gradient(180deg,var(--sky),var(--sky2));color:#fff}
 .wheel .wrap{padding-top:48px;padding-bottom:52px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:center}
@@ -124,7 +130,7 @@ aside h2{margin:0;font-size:24px;line-height:1.1}
  .starline{margin-bottom:18px;font-size:15px;padding:9px 14px}
  body{padding-bottom:84px}}
 aside header p{margin:8px 0 0;color:var(--mute);font-size:14px}
-#list{list-style:none;margin:0;padding:6px 10px;overflow:auto;flex:1;counter-reset:n}
+#list{list-style:none;margin:0;padding:6px 10px;flex:none;counter-reset:n}
 #list li{display:grid;grid-template-columns:2.2em minmax(0,1fr) 40px;align-items:center;gap:4px;border-bottom:1px solid var(--line);counter-increment:n}
 #list li::before{content:counter(n);color:var(--mute);font-size:14px;text-align:right;padding-right:4px}
 #list li.h{display:block;border:0;padding:12px 4px 2px;font-weight:700;font-size:14px;color:var(--coral-ink);counter-increment:none}
@@ -209,7 +215,7 @@ dialog::backdrop{background:#0b0a1fcc}
  <div class="wrap">
   <div>
    <p class="kicker">К книге Дмитрия Казанцева «Цели. Академия Вселенной» и рабочей тетради</p>
-   <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#7ee081"/><path d="m8 12 3 3 5-6" fill="none" stroke="#17154a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Без регистрации. Мы не запрашиваем персональные данные, ничего не сохраняем и никуда не передаём.</p>
+   <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="#7ee081"/><path d="m8 12 3 3 5-6" fill="none" stroke="#17154a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Без регистрации и персональных данных. Ваш список хранится только в вашем браузере, мы его не видим и никуда не отправляем.</p>
    <h1>Вы этого хотите. Просто ещё не знаете</h1>
    <p class="lead">Женить сына, научить ребёнка плавать, увидеть океан, накопить к пенсии. Мы редко называем это целями, хотя хотим этого всерьёз. Здесь больше тысячи подсказок: отмечайте всё, что отзывается, дописывайте своё и скачайте таблицу, чтобы расписать каждую цель подробнее.</p>
    <a class="start" href="#goals" aria-label="Здесь можно хотеть: перейти к началу, к целям">
@@ -242,6 +248,7 @@ dialog::backdrop{background:#0b0a1fcc}
    <div class="scale" aria-label="Шкала 100 целей"><div class="meter"><div id="meter"></div></div>
     <span class="ms" style="left:10%" data-m="10"><i></i>10</span><span class="ms" style="left:25%" data-m="25"><i></i>25</span><span class="ms" style="left:50%" data-m="50"><i></i>50</span><span class="ms" style="left:100%" data-m="100"><i></i>100</span></div>
    <p>Текст любой цели можно поправить прямо здесь.</p>
+   <p id="saved" class="saved" role="status"></p>
   </header>
   <ol id="list"></ol>
   <footer>
@@ -262,10 +269,15 @@ dialog::backdrop{background:#0b0a1fcc}
    <a class="wbtn" href="#wheel"><svg id="wmini" viewBox="0 0 40 40" aria-hidden="true"></svg><span>Колесо баланса<small id="wbtnt">Посмотрите, в каких сферах пусто</small></span></a>
    <div class="row">
     <button class="btn g" id="copy" type="button">Скопировать текстом</button>
-    <button class="btn g" id="clear" type="button">Очистить</button>
+    <button class="btn g" id="clear" type="button">Очистить мой список</button>
+   </div>
+   <div class="row">
+    <button class="btn g" id="fsave" type="button">Сохранить файл списка</button>
+    <button class="btn g" id="fload" type="button">Загрузить файл списка</button>
+    <input id="ffile" type="file" accept=".json,application/json" hidden>
    </div>
    <p id="msg" role="status"></p>
-   <p class="mini">Файлы создаются прямо в вашем браузере. Ваш список никуда не отправляется и не сохраняется.</p>
+   <p class="mini">Ваш список сохраняется только в этом браузере, на вашем устройстве. Мы его не видим и никуда не отправляем. На другом устройстве или после очистки браузера его не будет, поэтому иногда сохраняйте файл списка.</p>
   </footer>
  </aside>
 </main>
@@ -300,8 +312,8 @@ dialog::backdrop{background:#0b0a1fcc}
 
 <section class="priv">
  <div class="wrap">
-  <div><h3>Мы не запрашиваем персональные данные</h3><p>Здесь нет регистрации, форм с именем, телефоном или почтой. Сайт не ставит счётчики посетителей, ничего не сохраняет и никуда не передаёт ваш список. Всё, включая таблицу и картинку, создаётся только в этой вкладке браузера.</p></div>
-  <div><h3>Скачайте, прежде чем закрыть</h3><p>Если закрыть или обновить страницу, список исчезнет. Скачайте его в Word или распечатайте.</p></div>
+  <div><h3>Мы не запрашиваем персональные данные</h3><p>Здесь нет регистрации, форм с именем, телефоном или почтой и нет счётчиков посетителей. Если вы разрешите, список запоминается только в вашем браузере, на вашем устройстве. Мы его не видим и никуда не отправляем. Таблица, картинка и файл списка тоже создаются прямо в браузере.</p></div>
+  <div><h3>Можно возвращаться</h3><p>Сто целей за один вечер не пишутся. Если включено запоминание, откройте сайт завтра в этом же браузере, и список будет на месте. Чтобы перенести его на другое устройство или не потерять, нажмите «Сохранить файл списка», а потом «Загрузить файл списка».</p></div>
   <div><h3>Что делать с таблицей</h3><p>Слева ваши цели, справа место, чтобы расписать каждую: что именно, к какому сроку и зачем это вам. Можно печатать в файле или писать от руки.</p></div>
  </div>
 </section>
@@ -309,6 +321,16 @@ dialog::backdrop{background:#0b0a1fcc}
 <button id="fab" type="button">Мой список · <span id="fabn">0</span></button>
 <div id="print"></div>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="ask" class="card" hidden role="dialog" aria-labelledby="ask-h">
+ <b id="ask-h">Запоминать мой список на этом устройстве?</b>
+ <p>Тогда завтра вы откроете сайт и продолжите с того же места. Список хранится только в вашем браузере, мы его не видим и никуда не отправляем.</p>
+ <div class="row"><button class="btn c" id="ask-y" type="button">Да, запоминать</button><button class="btn g" id="ask-n" type="button">Нет, не нужно</button></div>
+</div>
+<div id="back" class="card" hidden role="dialog" aria-labelledby="back-h">
+ <b id="back-h">С возвращением!</b>
+ <p id="back-t"></p>
+ <div class="row"><button class="btn c" id="back-go" type="button">Продолжить</button><button class="btn g" id="back-x" type="button">Закрыть</button></div>
+</div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <dialog id="viz" aria-label="Карта целей">
  <div class="dlg">
@@ -1753,7 +1775,7 @@ function renderList(){
  $('#cnt').textContent=n;$('#fabn').textContent=n;
  $('#cnt-t').textContent=n>=100?'Сто есть! Можно продолжать: целей много не бывает.':n?'целей отмечено. Отлично, продолжайте!':'целей отмечено';
  $('#meter').style.width=Math.min(100,n)+'%';
- milestones(n);drawWheel();
+ milestones(n);drawWheel();scheduleSave();
  drawStars();
 }
 function refresh(){renderTabs();renderGoals();renderList()}
@@ -1800,11 +1822,72 @@ if('IntersectionObserver' in window){const vis=new Set();const fabObs=new Inters
 let clearArm=0;
 $('#clear').addEventListener('click',e=>{
  if(!picks.length)return;
- if(Date.now()-clearArm>4000){clearArm=Date.now();e.target.textContent='Точно очистить?';setTimeout(()=>e.target.textContent='Очистить',4000);return}
- picks=[];picked.clear();for(const c in own)own[c]=[];clearArm=0;e.target.textContent='Очистить';refresh();
+ if(Date.now()-clearArm>4000){clearArm=Date.now();e.target.textContent='Точно очистить?';setTimeout(()=>e.target.textContent='Очистить мой список',4000);return}
+ picks=[];picked.clear();for(const c in own)own[c]=[];clearArm=0;e.target.textContent='Очистить мой список';lastN=0;refresh();
+ store.del();msg('Список очищен и удалён из этого браузера.');
 });
 
-window.addEventListener('beforeunload',e=>{if(picks.length){e.preventDefault();e.returnValue=''}});
+/* ---------- remember list on this device ---------- */
+const KL='goals100.list',KC='goals100.consent';
+const store={
+ get(k){try{return localStorage.getItem(k)}catch(e){return null}},
+ set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}},
+ del(){try{localStorage.removeItem(KL)}catch(e){}}
+};
+let consent=store.get(KC),saveT=0;
+function snapshot(){return {v:1,app:'100-celey',saved:new Date().toISOString(),blank:$('#blank').value,
+ picks:picks.map(p=>({c:p.c,t:p.t,base:p.base})),own}}
+function savedNote(){
+ const s=$('#saved');
+ if(consent==='yes'){s.className='saved ok';s.textContent=picks.length?'Сохранено ✓ в этом браузере':'Запоминание включено ✓'}
+ else{s.className='saved';s.innerHTML='Список не запоминается. <button type="button" id="on">Включить запоминание</button>'}
+}
+function scheduleSave(){
+ if(consent!=='yes'||!booted)return;
+ clearTimeout(saveT);
+ saveT=setTimeout(()=>{if(picks.length)store.set(KL,JSON.stringify(snapshot()));else store.del();savedNote()},250);
+}
+function applySnapshot(d,merge){
+ if(!d||!Array.isArray(d.picks))return 0;
+ if(!merge){picks=[];picked.clear();for(const c in own)own[c]=[]}
+ let n=0;
+ if(d.own&&typeof d.own==='object')for(const c in own){const a=d.own[c];if(Array.isArray(a))for(const g of a){const s=String(g).slice(0,200);if(s&&!own[c].includes(s)&&!byId[c].g.includes(s))own[c].push(s)}}
+ for(const r of d.picks){
+  if(!r||!byId[r.c])continue;
+  const base=String(r.base??r.t??'').slice(0,200),txt=String(r.t??base).slice(0,300);
+  if(!base||picked.has(key(r.c,base)))continue;
+  if(!byId[r.c].g.includes(base)&&!own[r.c].includes(base))own[r.c].push(base);
+  const p={id:++uid,c:r.c,t:txt,base};picks.push(p);picked.set(key(r.c,base),p);n++;
+ }
+ if(['fill','0','10','20','50'].includes(d.blank))$('#blank').value=d.blank;
+ return n;
+}
+function setConsent(v){consent=v;store.set(KC,v);$('#ask').hidden=true;
+ if(v==='yes'){booted=true;scheduleSave();clearTimeout(saveT);if(picks.length)store.set(KL,JSON.stringify(snapshot()))}else store.del();
+ savedNote()}
+$('#ask-y').addEventListener('click',()=>setConsent('yes'));
+$('#ask-n').addEventListener('click',()=>setConsent('no'));
+$('#saved').addEventListener('click',e=>{if(e.target.id==='on')setConsent('yes')});
+$('#back-go').addEventListener('click',()=>{$('#back').hidden=true;$('#mine').scrollIntoView({behavior:'smooth'})});
+$('#back-x').addEventListener('click',()=>{$('#back').hidden=true});
+$('#blank').addEventListener('change',scheduleSave);
+$('#list').addEventListener('input',scheduleSave);
+
+/* file save / load */
+$('#fsave').addEventListener('click',()=>{
+ if(!picks.length){msg('Сначала отметьте хотя бы одну цель.');return}
+ save('Мой список целей '+today()+'.json',JSON.stringify(snapshot(),null,1),'application/json');
+});
+$('#fload').addEventListener('click',()=>$('#ffile').click());
+$('#ffile').addEventListener('change',async e=>{
+ const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+ try{const d=JSON.parse(await f.text());const had=picks.length;const n=applySnapshot(d,true);
+  if(!n&&!Array.isArray(d.picks))throw 0;
+  refresh();msg(n?`Загружено целей: ${n}.${had?' Они добавлены к вашему списку.':''}`:'Все цели из файла уже есть в списке.');
+ }catch(err){msg('Не получилось прочитать файл. Выберите файл, сохранённый кнопкой «Сохранить файл списка».')}
+});
+
+window.addEventListener('beforeunload',e=>{if(picks.length&&consent!=='yes'){e.preventDefault();e.returnValue=''}});
 
 /* ---------- export rows ---------- */
 function rows(){
@@ -2032,7 +2115,11 @@ if(REVIEWS.length||REVIEW_FORM){
  if(/^https:\/\//.test(REVIEW_FORM)){const a=$('#revurl');a.href=REVIEW_FORM;a.hidden=false}
 }
 
-let booted=false;refresh();booted=true;
+let restored=0;
+if(consent==='yes'){try{restored=applySnapshot(JSON.parse(store.get(KL)||'null'),false)}catch(e){}}
+let booted=false;refresh();booted=true;lastN=picks.length;savedNote();
+if(restored){$('#back-t').textContent=`Ваш список на месте: ${restored} ${plural(restored)}. Продолжим?`;$('#back').hidden=false}
+else if(consent!=='yes'&&consent!=='no'){setTimeout(()=>{$('#ask').hidden=false},1200)}
 }
 </script>
 </body>
